@@ -1,4 +1,4 @@
-# AGENTS.md — Realtime Atlas
+# AGENTS.md — Low-Level Atlas III
 
 Read this first, then [CONTENT-PLAN.md](CONTENT-PLAN.md), then [SOURCES.md](SOURCES.md).
 

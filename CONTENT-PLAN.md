@@ -1,4 +1,4 @@
-# Realtime Atlas — Content Plan
+# Low-Level Atlas III — Content Plan
 
 Target: 8–12 rich notes per branch (same calibration as Atlas II — notes are tied to runnable artifacts, so fewer, denser notes per branch beats Atlas I's 10–15). Reader profile: already completed [Low-Level Atlas I](https://github.com/ldamoredev/lowlevel-notes) and [Low-Level Atlas II](https://github.com/ldamoredev/lowlevel-notes-ii) in full.
 

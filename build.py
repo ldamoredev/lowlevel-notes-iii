@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Realtime Atlas as a static bilingual knowledge site.
+"""Build Low-Level Atlas III as a static bilingual knowledge site.
 
 The canonical notes live in content/en/. Translated overlays live in
 content/<locale>/ with the same relative paths. The generated site is written
@@ -29,8 +29,8 @@ LOCALES = ("en", "es")
 DEFAULT_LOCALE = "en"
 CURRENT_LOCALE = DEFAULT_LOCALE
 
-SITE_NAME = "Realtime Atlas"
-SITE_SHORT_NAME = "Realtime Atlas"
+SITE_NAME = "Low-Level Atlas III"
+SITE_SHORT_NAME = "Low-Level Atlas III"
 SITE_AUTHOR = "Nicolas Bottarini"
 SITE_URL = os.environ.get("SITE_URL", "https://ldamoredev.github.io/realtime-notes").rstrip("/")
 GITHUB_URL = os.environ.get("GITHUB_URL", "https://github.com/ldamoredev/realtime-notes")
@@ -286,7 +286,7 @@ UI_STRINGS = {
         "dark_mode": "Dark",
         "atlas_home": "Atlas Home",
         "entry_layer": "Entry Layer",
-        "ai_index": "Realtime Index",
+        "ai_index": "Low-Level Index",
         "learning_path": "Learning Path",
         "reference_system": "Reference System",
         "registries": "Registries",
@@ -296,7 +296,7 @@ UI_STRINGS = {
         "skip_to_content": "Skip to content",
         "search_placeholder": "Search notes, playbooks, tags...",
         "bc_home": "Home",
-        "bc_ai": "Realtime",
+        "bc_ai": "Low-Level",
         "min_read": "min read",
         "reading_time_title": "Estimated reading time",
         "updated": "Updated",
@@ -309,7 +309,7 @@ UI_STRINGS = {
         "related_notes": "Related notes",
         "lang_switch_aria": "Language",
         "translation_pending": "This note is not translated yet, so the English source is shown.",
-        "home_title": "Realtime Atlas",
+        "home_title": "Low-Level Atlas III",
         "home_subtitle": "From “I built real systems” to “I built systems that talk to each other”",
         "home_lede": "Part III of the Low-Level Atlas series: sockets, concurrency, and network protocols to the bone — raw TCP, a hand-rolled binary protocol, RFC 6455 WebSocket, connection concurrency at scale, and a real-time chat with a C client and a TypeScript client speaking the same wire format. No frameworks, no shortcuts. Assumes you already did Atlas I and II.",
         "home_explore": "Explore branches",
@@ -338,8 +338,8 @@ UI_STRINGS = {
         "footer_start": "Start Here",
         "footer_index": "Full index",
         "landing_title": "Choose your language",
-        "landing_sub": "Realtime Atlas",
-        "title_index": "Realtime Atlas Index",
+        "landing_sub": "Low-Level Atlas III",
+        "title_index": "Low-Level Atlas III Index",
         "title_notes": "Notes",
         "tag_Orientation": "Map the build queue",
         "tag_TCP": "Understand the wire",
@@ -374,7 +374,7 @@ UI_STRINGS = {
         "dark_mode": "Oscuro",
         "atlas_home": "Inicio del Atlas",
         "entry_layer": "Capa de entrada",
-        "ai_index": "Índice Realtime",
+        "ai_index": "Índice Low-Level",
         "learning_path": "Ruta de aprendizaje",
         "reference_system": "Sistema de referencia",
         "registries": "Registros",
@@ -384,7 +384,7 @@ UI_STRINGS = {
         "skip_to_content": "Saltar al contenido",
         "search_placeholder": "Buscar notas, playbooks, tags...",
         "bc_home": "Inicio",
-        "bc_ai": "Realtime",
+        "bc_ai": "Low-Level",
         "min_read": "min de lectura",
         "reading_time_title": "Tiempo estimado de lectura",
         "updated": "Actualizado",
@@ -397,7 +397,7 @@ UI_STRINGS = {
         "related_notes": "Notas relacionadas",
         "lang_switch_aria": "Idioma",
         "translation_pending": "Esta nota todavía no está traducida, así que se muestra la fuente en inglés.",
-        "home_title": "Realtime Atlas",
+        "home_title": "Low-Level Atlas III",
         "home_subtitle": "De “construí sistemas reales” a “construí sistemas que se hablan entre sí”",
         "home_lede": "Parte III de la serie Low-Level Atlas: sockets, concurrencia y protocolos de red a fondo — TCP crudo, un protocolo binario propio, WebSocket según RFC 6455, concurrencia de conexiones a escala, y un chat en tiempo real con un cliente en C y otro en TypeScript hablando el mismo formato de cable. Sin frameworks, sin atajos. Asume que ya hiciste los atlas I y II.",
         "home_explore": "Explorar ramas",
@@ -426,8 +426,8 @@ UI_STRINGS = {
         "footer_start": "Empezar acá",
         "footer_index": "Índice completo",
         "landing_title": "Elegí tu idioma",
-        "landing_sub": "Realtime Atlas",
-        "title_index": "Índice de Realtime Atlas",
+        "landing_sub": "Low-Level Atlas III",
+        "title_index": "Índice de Low-Level Atlas III",
         "title_notes": "Notas",
         "tag_Orientation": "Mapear la cola de build",
         "tag_TCP": "Entender el cable",
@@ -772,7 +772,7 @@ def render_sidebar(tree: dict[str, dict[str, list[Note]]], current: Note | None)
     lines = ['<nav class="sidebar" aria-label="Primary navigation">']
     lines.append(
         '<div class="sidebar-head">'
-        f'<a class="sidebar-brand" href="{html.escape(home_href)}">{icon_svg("cpu", "brand-icon")}'
+        f'<a class="sidebar-brand" href="{html.escape(home_href)}">{icon_svg("pulse", "brand-icon")}'
         f'<span class="brand-text"><span class="brand-title">{html.escape(SITE_NAME)}</span><span class="brand-sub">{html.escape(t("brand_sub"))}</span></span></a>'
         f'<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="{html.escape(t("theme_toggle"))}">'
         f'<span class="label-light">{icon_svg("sun")} {html.escape(t("light_mode"))}</span>'
@@ -1733,6 +1733,7 @@ ICON_PATHS = {
     "plug": '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/>',
     "handshake": '<path d="M11 17 5.8 11.8a3.3 3.3 0 0 1 0-4.6 3.3 3.3 0 0 1 4.6 0L12 8.6"/><path d="M13 17l5.2-5.2a3.3 3.3 0 0 0 0-4.6 3.3 3.3 0 0 0-4.6 0L12 8.6"/><path d="m9.5 13.5 2 2"/><path d="m14.5 13.5-2 2"/>',
     "broadcast": '<path d="M12 2v4"/><path d="M5.5 10a6.5 6.5 0 0 1 13 0"/><path d="M2 10a10 10 0 0 1 20 0"/><circle cx="12" cy="17" r="2.2"/>',
+    "pulse": '<path d="M2 15h4v-6h3v9h3v-12h3v6h3v-4h4"/>',
 }
 
 

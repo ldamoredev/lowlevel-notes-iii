@@ -1,4 +1,4 @@
-# Realtime Atlas
+# Low-Level Atlas III
 
 Part 3 of the Low-Level Atlas series: sockets, concurrency, and network protocols to the bone.
 

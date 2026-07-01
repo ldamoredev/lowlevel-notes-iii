@@ -1,4 +1,4 @@
-# SOURCES.md — curated reference sources for Realtime Atlas
+# SOURCES.md — curated reference sources for Low-Level Atlas III
 
 Cite these in each branch's `index.md` under "Core sources", and in individual notes under `## Sources`. Prefer primary sources (RFCs, canonical books, the original author's own writeup) over secondary blog posts.
 

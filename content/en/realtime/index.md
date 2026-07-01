@@ -1,12 +1,12 @@
 ---
-title: Realtime Atlas Index
+title: Low-Level Atlas III Index
 description: Eight branches across seven phases, all assuming Atlas I and II — the full map of this atlas.
 tags: [index, map]
 order: 0
 updated: 2026-06-30
 ---
 
-# Realtime Atlas Index
+# Low-Level Atlas III Index
 
 Eight branches across seven phases, building one real-time chat from raw TCP up to a compliant WebSocket, with two clients speaking the same wire format. This atlas assumes [Low-Level Atlas I](https://ldamoredev.github.io/lowlevel-notes/en/index.html) (the machine model, C, pointers, assembly, the toolchain, an OS) and [Low-Level Atlas II](https://ldamoredev.github.io/lowlevel-notes-ii/en/index.html) (real systems in C — a shell, a malloc, an HTTP server, a database engine) are already done. Nothing here re-explains sockets as file descriptors or how an event loop works at the syscall level; everything here builds on that.
 
