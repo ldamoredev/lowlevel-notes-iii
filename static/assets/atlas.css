@@ -96,10 +96,12 @@ body {
   /* Pulse-train graticule — an oscilloscope watching a live signal, not a
      static layout (distinct from atlas I's perfboard dots and atlas II's
      continuous blueprint grid): thin horizontal timebase rules carrying
-     dashed digital ticks, like a trace of bits going by. */
+     dashed digital ticks, like a trace of bits going by. Kept faint on
+     purpose — a texture felt at the edges of the page, not competing with
+     reading text. */
   background:
-    repeating-linear-gradient(90deg, var(--border) 0 2px, transparent 2px 16px) 0 7px/28px 100%,
-    linear-gradient(var(--border) 1px, transparent 1px) 0 0/100% 28px,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--border) 45%, transparent) 0 1.5px, transparent 1.5px 22px) 0 7px/28px 100%,
+    linear-gradient(color-mix(in srgb, var(--border) 35%, transparent) 1px, transparent 1px) 0 0/100% 28px,
     var(--bg);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -110,9 +112,9 @@ body {
 html[data-theme="dark"] body {
   /* Pulse-train graticule on graphite + a faint magenta signal-glow up top. */
   background:
-    repeating-linear-gradient(90deg, rgba(232, 95, 176, .1) 0 2px, transparent 2px 16px) 0 7px/28px 100%,
-    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px) 0 0/100% 28px,
-    radial-gradient(1100px 560px at 14% -8%, rgba(232, 95, 176, .07), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(232, 95, 176, .05) 0 1.5px, transparent 1.5px 22px) 0 7px/28px 100%,
+    linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px) 0 0/100% 28px,
+    radial-gradient(1100px 560px at 14% -8%, rgba(232, 95, 176, .05), transparent 60%),
     var(--bg);
 }
 
