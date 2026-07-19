@@ -314,6 +314,16 @@ UI_STRINGS = {
         "home_lede": "Part III of the Low-Level Atlas series: sockets, concurrency, and network protocols to the bone — raw TCP, a hand-rolled binary protocol, RFC 6455 WebSocket, connection concurrency at scale, and a real-time chat with a C client and a TypeScript client speaking the same wire format. No frameworks, no shortcuts. Assumes you already did Atlas I and II.",
         "home_explore": "Explore branches",
         "home_playbooks": "Network craftsmanship playbooks",
+        "scheme_aria": "Live connection trace for the real-time chat: a C client sends a framed message to the server event loop, which dispatches it to a room and fans it out to C and TypeScript clients using the same wire protocol.",
+        "scheme_caption": "Live connection trace",
+        "scheme_protocol": "wire format",
+        "scheme_sender": "Sending client",
+        "scheme_server": "Server / event loop",
+        "scheme_registry": "connection registry",
+        "scheme_room": "room #systems",
+        "scheme_fanout": "fanout",
+        "scheme_recipients": "Subscribed clients",
+        "scheme_pressure": "backpressure guard",
         "stat_notes": "Notes",
         "stat_branches": "Branches",
         "stat_playbooks": "Playbooks",
@@ -402,6 +412,16 @@ UI_STRINGS = {
         "home_lede": "Parte III de la serie Low-Level Atlas: sockets, concurrencia y protocolos de red a fondo — TCP crudo, un protocolo binario propio, WebSocket según RFC 6455, concurrencia de conexiones a escala, y un chat en tiempo real con un cliente en C y otro en TypeScript hablando el mismo formato de cable. Sin frameworks, sin atajos. Asume que ya hiciste los atlas I y II.",
         "home_explore": "Explorar ramas",
         "home_playbooks": "Playbooks de craftsmanship de red",
+        "scheme_aria": "Traza de conexiones vivas del chat en tiempo real: un cliente C envía un mensaje con framing al event loop del servidor, que lo despacha a una sala y hace fanout hacia clientes en C y TypeScript usando el mismo protocolo de cable.",
+        "scheme_caption": "Traza de conexiones vivas",
+        "scheme_protocol": "formato de cable",
+        "scheme_sender": "Cliente emisor",
+        "scheme_server": "Servidor / event loop",
+        "scheme_registry": "registro de conexiones",
+        "scheme_room": "sala #sistemas",
+        "scheme_fanout": "fanout",
+        "scheme_recipients": "Clientes suscriptos",
+        "scheme_pressure": "guarda de backpressure",
         "stat_notes": "Notas",
         "stat_branches": "Ramas",
         "stat_playbooks": "Playbooks",
@@ -1249,7 +1269,8 @@ def build_home(tree: dict[str, dict[str, list[Note]]], notes: list[Note]) -> str
     registry_notes = [n for n in section_root if n.slug.startswith("reference-registry")]
     playbook_count = branch_note_count(tree, "network-craftsmanship")
     lines: list[str] = []
-    lines.append('<section class="home-hero">')
+    lines.append('<section class="home-hero signal-hero">')
+    lines.append('<div class="hero-copy">')
     lines.append('<div class="hero-crumb"><span>signal.console</span><span>/</span><span>personal-atlas</span></div>')
     lines.append(f'<h1>{html.escape(t("home_title"))}</h1>')
     lines.append(f'<p class="hero-subtitle">{html.escape(t("home_subtitle"))}</p>')
@@ -1261,7 +1282,22 @@ def build_home(tree: dict[str, dict[str, list[Note]]], notes: list[Note]) -> str
     atlas_ii_href = f"{ATLAS_II_SITE_URL}/{CURRENT_LOCALE}/index.html"
     lines.append(f'<a class="btn btn-atlas-i" href="{html.escape(atlas_i_href)}" target="_blank" rel="noopener">{icon_svg("book")}{html.escape(t("continuity_cta"))}</a>')
     lines.append(f'<a class="btn btn-atlas-ii" href="{html.escape(atlas_ii_href)}" target="_blank" rel="noopener">{icon_svg("book")}{html.escape(t("continuity_cta_ii"))}</a>')
-    lines.append('</div><div class="hero-stats">')
+    lines.append('</div></div>')
+    lines.append(
+        f'<div class="signal-transmission-map" role="img" aria-label="{html.escape(t("scheme_aria"))}">'
+        f'<div class="stm-caption"><span>{html.escape(t("scheme_caption"))}</span><b>chatd :8021</b></div>'
+        f'<div class="stm-frame"><span>{html.escape(t("scheme_protocol"))}</span><b>0x81</b><b>len 0x002a</b><i>room / payload</i></div>'
+        '<div class="stm-flow">'
+        f'<section class="stm-client stm-sender"><small>{html.escape(t("scheme_sender"))}</small><strong>C CLIENT</strong><code>./chat --room systems</code><span>send(frame)</span></section>'
+        '<div class="stm-arrow stm-ingress"><i></i><b>TCP</b><em>read()</em></div>'
+        f'<section class="stm-server"><header><small>{html.escape(t("scheme_server"))}</small><strong>chatd</strong></header><div class="stm-loop"><span>accept()</span><b>epoll_wait()</b><span>dispatch()</span></div><div class="stm-registry"><i></i><span>{html.escape(t("scheme_registry"))}</span><b>1,024</b></div></section>'
+        '<div class="stm-arrow stm-egress"><i></i><b>frame</b><em>write()</em></div>'
+        f'<section class="stm-delivery"><small>{html.escape(t("scheme_recipients"))}</small><div class="stm-room"><span>{html.escape(t("scheme_room"))}</span><b>42 peers</b></div><div class="stm-recipient"><strong>C</strong><code>terminal</code></div><div class="stm-recipient ts"><strong>TS</strong><code>browser</code></div></section>'
+        '</div>'
+        f'<div class="stm-footer"><span><i></i>{html.escape(t("scheme_fanout"))} 1 → 42</span><span><i></i>{html.escape(t("scheme_pressure"))} &gt; 64 KiB</span><span class="stm-pulse"><i></i><i></i><i></i></span></div>'
+        '</div>'
+    )
+    lines.append('<div class="hero-stats">')
     for value, label, icon in (
         (note_count, t("stat_notes"), "file"),
         (len(BRANCHES), t("stat_branches"), "nodes"),
